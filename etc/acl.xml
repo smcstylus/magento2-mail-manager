@@ -1,0 +1,41 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_MailManager – ACL Configuration.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-mail-manager
+ *
+ * One resource per page and per action, so any admin role can be given exactly what it needs
+ * (System > Permissions > User Roles). The module grants nothing to any role by itself.
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Acl/etc/acl.xsd">
+    <acl>
+        <resources>
+            <resource id="Magento_Backend::admin">
+                <resource id="SMCstylus_MainCore::root" title="SMCstylus Modules" sortOrder="800">
+                    <resource id="SMCstylus_MailManager::root" title="Mail Manager" sortOrder="430">
+                        <resource id="SMCstylus_MailManager::emails" title="View Sent Emails" sortOrder="10"/>
+                        <resource id="SMCstylus_MailManager::view" title="View Email Details" sortOrder="20"/>
+                        <resource id="SMCstylus_MailManager::view_content" title="View Email Content" sortOrder="30"/>
+                        <resource id="SMCstylus_MailManager::resend" title="Resend Emails" sortOrder="40"/>
+                        <resource id="SMCstylus_MailManager::send_now" title="Send Queued Emails Now" sortOrder="50"/>
+                        <resource id="SMCstylus_MailManager::delete" title="Delete Emails" sortOrder="60"/>
+                        <resource id="SMCstylus_MailManager::export" title="Export Sent Emails" sortOrder="70"/>
+                        <resource id="SMCstylus_MailManager::order_tab" title="Emails Tab on Orders" sortOrder="80"/>
+                        <resource id="SMCstylus_MailManager::customer_tab" title="Emails Tab on Customers" sortOrder="90"/>
+                        <resource id="SMCstylus_MailManager::test_connection" title="Test SMTP Connection" sortOrder="100"/>
+                        <resource id="SMCstylus_MailManager::test_email" title="Send a Test Email" sortOrder="110"/>
+                        <resource id="SMCstylus_MailManager::config" title="Configuration" sortOrder="120"/>
+                        <resource id="SMCstylus_MailManager::help" title="Help" sortOrder="130"/>
+                        <resource id="SMCstylus_MailManager::about" title="About Page" sortOrder="140"/>
+                    </resource>
+                </resource>
+            </resource>
+        </resources>
+    </acl>
+</config>

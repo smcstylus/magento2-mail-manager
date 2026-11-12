@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_MailManager – Cron jobs.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-mail-manager
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Cron:etc/crontab.xsd">
+    <!-- own group and process: long jobs of the default group never delay customer emails -->
+    <group id="smc_mailmanager">
+        <job name="smcstylus_mailmanager_send_queue" instance="SMCstylus\MailManager\Cron\SendQueue" method="execute">
+            <schedule>* * * * *</schedule>
+        </job>
+    </group>
+    <group id="default">
+        <job name="smcstylus_mailmanager_cleanup" instance="SMCstylus\MailManager\Cron\Cleanup" method="execute">
+            <schedule>30 3 * * *</schedule>
+        </job>
+    </group>
+</config>

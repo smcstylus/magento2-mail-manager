@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_MailManager – Dependency injection (admin).
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-mail-manager
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="Magento\Ui\Controller\Adminhtml\Export\GridToCsv">
+        <plugin name="smcstylus_mailmanager_export_acl" type="SMCstylus\MailManager\Ui\Component\ExportAcl"/>
+    </type>
+    <type name="Magento\Ui\Controller\Adminhtml\Export\GridToXml">
+        <plugin name="smcstylus_mailmanager_export_acl" type="SMCstylus\MailManager\Ui\Component\ExportAcl"/>
+    </type>
+</config>

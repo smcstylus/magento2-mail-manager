@@ -1,0 +1,68 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_MailManager – Database schema.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-mail-manager
+ */
+-->
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="smcstylus_mailmanager_email" resource="default" engine="innodb"
+           charset="utf8mb4" collation="utf8mb4_unicode_ci" comment="SMCstylus Mail Manager - email log and queue">
+        <column xsi:type="int" name="email_id" unsigned="true" nullable="false" identity="true" comment="Email ID"/>
+        <column xsi:type="timestamp" name="created_at" nullable="false" default="CURRENT_TIMESTAMP" on_update="false" comment="Logged at"/>
+        <column xsi:type="timestamp" name="sent_at" nullable="true" comment="Sent at"/>
+        <column xsi:type="varchar" name="status" length="16" nullable="false" comment="queued, sent, failed, blocked, disabled"/>
+        <column xsi:type="varchar" name="category" length="32" nullable="false" default="other" comment="Email type"/>
+        <column xsi:type="varchar" name="template_id" length="255" nullable="true" comment="Template identifier"/>
+        <column xsi:type="varchar" name="template_label" length="255" nullable="true" comment="Template label"/>
+        <column xsi:type="smallint" name="store_id" unsigned="true" nullable="true" comment="Store ID"/>
+        <column xsi:type="varchar" name="subject" length="1024" nullable="false" default="" comment="Subject"/>
+        <column xsi:type="varchar" name="sender" length="255" nullable="false" default="" comment="From"/>
+        <column xsi:type="text" name="recipients" nullable="true" comment="To"/>
+        <column xsi:type="text" name="cc" nullable="true" comment="Cc"/>
+        <column xsi:type="text" name="bcc" nullable="true" comment="Bcc"/>
+        <column xsi:type="varchar" name="redirected_to" length="255" nullable="true" comment="Sent to this address instead"/>
+        <column xsi:type="longtext" name="raw_message" nullable="true" comment="MIME message, kept while it can be sent or resent"/>
+        <column xsi:type="longtext" name="body_html" nullable="true" comment="Decoded HTML for the preview, links masked"/>
+        <column xsi:type="text" name="attachments" nullable="true" comment="JSON list of name, size, type"/>
+        <column xsi:type="smallint" name="is_masked" unsigned="true" nullable="false" default="0" comment="Secret link values were hidden"/>
+        <column xsi:type="smallint" name="attempts" unsigned="true" nullable="false" default="0" comment="Send attempts"/>
+        <column xsi:type="timestamp" name="next_attempt_at" nullable="true" comment="Next queue attempt"/>
+        <column xsi:type="text" name="last_error" nullable="true" comment="Last error"/>
+        <column xsi:type="int" name="resent_from" unsigned="true" nullable="true" comment="Original email ID"/>
+        <column xsi:type="varchar" name="source_ref" length="64" nullable="true" comment="Imported from"/>
+        <column xsi:type="int" name="order_id" unsigned="true" nullable="true" comment="Order ID"/>
+        <column xsi:type="int" name="customer_id" unsigned="true" nullable="true" comment="Customer ID"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="email_id"/>
+        </constraint>
+        <constraint xsi:type="unique" referenceId="SMCSTYLUS_MAILMANAGER_EMAIL_SOURCE_REF">
+            <column name="source_ref"/>
+        </constraint>
+        <index referenceId="SMCSTYLUS_MAILMANAGER_EMAIL_STATUS_NEXT_ATTEMPT_AT" indexType="btree">
+            <column name="status"/>
+            <column name="next_attempt_at"/>
+        </index>
+        <index referenceId="SMCSTYLUS_MAILMANAGER_EMAIL_CREATED_AT" indexType="btree">
+            <column name="created_at"/>
+        </index>
+        <index referenceId="SMCSTYLUS_MAILMANAGER_EMAIL_CATEGORY" indexType="btree">
+            <column name="category"/>
+        </index>
+        <index referenceId="SMCSTYLUS_MAILMANAGER_EMAIL_ORDER_ID" indexType="btree">
+            <column name="order_id"/>
+        </index>
+        <index referenceId="SMCSTYLUS_MAILMANAGER_EMAIL_CUSTOMER_ID" indexType="btree">
+            <column name="customer_id"/>
+        </index>
+        <index referenceId="SMCSTYLUS_MAILMANAGER_EMAIL_RECIPIENTS_SUBJECT" indexType="fulltext">
+            <column name="recipients"/>
+            <column name="subject"/>
+        </index>
+    </table>
+</schema>

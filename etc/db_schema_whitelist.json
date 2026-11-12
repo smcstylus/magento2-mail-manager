@@ -1,0 +1,43 @@
+{
+    "smcstylus_mailmanager_email": {
+        "column": {
+            "email_id": true,
+            "created_at": true,
+            "sent_at": true,
+            "status": true,
+            "category": true,
+            "template_id": true,
+            "template_label": true,
+            "store_id": true,
+            "subject": true,
+            "sender": true,
+            "recipients": true,
+            "cc": true,
+            "bcc": true,
+            "redirected_to": true,
+            "raw_message": true,
+            "body_html": true,
+            "attachments": true,
+            "is_masked": true,
+            "attempts": true,
+            "next_attempt_at": true,
+            "last_error": true,
+            "resent_from": true,
+            "source_ref": true,
+            "order_id": true,
+            "customer_id": true
+        },
+        "index": {
+            "SMCSTYLUS_MAILMANAGER_EMAIL_STATUS_NEXT_ATTEMPT_AT": true,
+            "SMCSTYLUS_MAILMANAGER_EMAIL_CREATED_AT": true,
+            "SMCSTYLUS_MAILMANAGER_EMAIL_CATEGORY": true,
+            "SMCSTYLUS_MAILMANAGER_EMAIL_ORDER_ID": true,
+            "SMCSTYLUS_MAILMANAGER_EMAIL_CUSTOMER_ID": true,
+            "SMCSTYLUS_MAILMANAGER_EMAIL_RECIPIENTS_SUBJECT": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "SMCSTYLUS_MAILMANAGER_EMAIL_SOURCE_REF": true
+        }
+    }
+}

@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_MailManager – Dependency injection.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-mail-manager
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="SMCstylus\MailManager\Model\MailContext" shared="true"/>
+    <type name="Magento\Framework\Mail\Template\TransportBuilder">
+        <plugin name="smcstylus_mailmanager_context" type="SMCstylus\MailManager\Plugin\Mail\TransportBuilderContext"/>
+    </type>
+    <!-- sortOrder below Magento's EmailDisable plugin (0), so emails Magento would drop are still logged -->
+    <type name="Magento\Framework\Mail\TransportInterface">
+        <plugin name="smcstylus_mailmanager_take_over" type="SMCstylus\MailManager\Plugin\Mail\TakeOverTransport" sortOrder="-100"/>
+    </type>
+    <!-- Grid data source: the "collections" list must stay in the global di.xml (an area file replaces it whole) -->
+    <type name="Magento\Framework\View\Element\UiComponent\DataProvider\CollectionFactory">
+        <arguments>
+            <argument name="collections" xsi:type="array">
+                <item name="smcmailmanager_email_listing_data_source" xsi:type="string">SMCstylus\MailManager\Model\ResourceModel\Email\Grid\Collection</item>
+            </argument>
+        </arguments>
+    </type>
+    <type name="SMCstylus\MailManager\Model\ResourceModel\Email\Grid\Collection">
+        <arguments>
+            <argument name="mainTable" xsi:type="string">smcstylus_mailmanager_email</argument>
+            <argument name="resourceModel" xsi:type="string">SMCstylus\MailManager\Model\ResourceModel\Email</argument>
+        </arguments>
+    </type>
+    <type name="Magento\Framework\Console\CommandListInterface">
+        <arguments>
+            <argument name="commands" xsi:type="array">
+                <item name="smcmailmanager_import_mageplaza_log" xsi:type="object">SMCstylus\MailManager\Console\Command\ImportMageplazaLog</item>
+            </argument>
+        </arguments>
+    </type>
+</config>

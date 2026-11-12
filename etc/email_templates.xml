@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_MailManager – Email templates.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-mail-manager
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Email:etc/email_templates.xsd">
+    <template id="smc_mailmanager_failure_alert" label="Mail Manager: Failure Alert" file="failure_alert.html" type="html" module="SMCstylus_MailManager" area="frontend"/>
+    <template id="smc_mailmanager_test_email" label="Mail Manager: Test Email" file="test_email.html" type="html" module="SMCstylus_MailManager" area="frontend"/>
+</config>

@@ -1,0 +1,58 @@
+<?php
+/**
+ * SMCstylus_MailManager – "Emails" tab of the order and customer pages.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-mail-manager
+ */
+/** @var \SMCstylus\MailManager\Block\Adminhtml\AbstractEmailsTab $block */
+/** @var \Magento\Framework\Escaper $escaper */
+$emails = $block->getEmails();
+?>
+<div class="smc-mm-tab admin__page-section">
+    <div class="admin__page-section-title"><span class="title"><?= $escaper->escapeHtml(__('Emails')) ?></span></div>
+    <?php if (!$emails): ?>
+        <p><?= $escaper->escapeHtml(__('No email in the log.')) ?></p>
+    <?php else: ?>
+        <table class="data-grid">
+            <thead>
+            <tr>
+                <th class="data-grid-th"><?= $escaper->escapeHtml(__('Date')) ?></th>
+                <th class="data-grid-th"><?= $escaper->escapeHtml(__('Email Type')) ?></th>
+                <th class="data-grid-th"><?= $escaper->escapeHtml(__('To')) ?></th>
+                <th class="data-grid-th"><?= $escaper->escapeHtml(__('Subject')) ?></th>
+                <th class="data-grid-th"><?= $escaper->escapeHtml(__('Status')) ?></th>
+                <th class="data-grid-th"><?= $escaper->escapeHtml(__('Error')) ?></th>
+                <th class="data-grid-th"></th>
+            </tr>
+            </thead>
+            <tbody>
+            <?php foreach ($emails as $email): ?>
+                <tr>
+                    <td><?= $escaper->escapeHtml((string)$email->getData('created_at')) ?> UTC</td>
+                    <td><?= $escaper->escapeHtml((string)($email->getData('template_label') ?: $email->getData('template_id'))) ?></td>
+                    <td><?= $escaper->escapeHtml((string)$email->getData('recipients')) ?></td>
+                    <td><?= $escaper->escapeHtml((string)$email->getData('subject')) ?></td>
+                    <td><?= $escaper->escapeHtml($block->getStatusLabel($email)) ?></td>
+                    <td><?= $escaper->escapeHtml(mb_strimwidth((string)$email->getData('last_error'), 0, 90, '…')) ?></td>
+                    <td>
+                        <?php if ($url = $block->getViewUrl($email)): ?>
+                            <a href="<?= $escaper->escapeUrl($url) ?>"><?= $escaper->escapeHtml(__('View')) ?></a>
+                        <?php endif; ?>
+                        <?php if ($url = $block->getResendUrl($email)): ?>
+                            <?php /* inside the customer form the page may not nest forms: js/post-button posts a form built outside it */ ?>
+                            <button type="button" class="action-secondary"
+                                    data-smc-mm-post='<?= $escaper->escapeHtmlAttr(json_encode(['url' => $url, 'message' => (string)__('Send this email again now?')], JSON_UNESCAPED_SLASHES)) ?>'><?= $escaper->escapeHtml(__('Resend')) ?></button>
+                        <?php endif; ?>
+                    </td>
+                </tr>
+            <?php endforeach; ?>
+            </tbody>
+        </table>
+    <?php endif; ?>
+    <?php if ($url = $block->getAllUrl()): ?>
+        <p><a href="<?= $escaper->escapeUrl($url) ?>"><?= $escaper->escapeHtml(__('Open Sent Emails')) ?></a></p>
+    <?php endif; ?>
+</div>

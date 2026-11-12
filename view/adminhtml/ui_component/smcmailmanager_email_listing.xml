@@ -1,0 +1,166 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_MailManager – Sent emails grid.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-mail-manager
+ */
+-->
+<listing xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Ui:etc/ui_configuration.xsd">
+    <argument name="data" xsi:type="array">
+        <item name="js_config" xsi:type="array">
+            <item name="provider" xsi:type="string">smcmailmanager_email_listing.smcmailmanager_email_listing_data_source</item>
+        </item>
+    </argument>
+    <settings>
+        <spinner>smcmailmanager_email_columns</spinner>
+        <deps>
+            <dep>smcmailmanager_email_listing.smcmailmanager_email_listing_data_source</dep>
+        </deps>
+    </settings>
+    <dataSource name="smcmailmanager_email_listing_data_source" component="Magento_Ui/js/grid/provider">
+        <settings>
+            <storageConfig>
+                <param name="indexField" xsi:type="string">email_id</param>
+            </storageConfig>
+            <updateUrl path="mui/index/render"/>
+        </settings>
+        <aclResource>SMCstylus_MailManager::emails</aclResource>
+        <dataProvider class="Magento\Framework\View\Element\UiComponent\DataProvider\DataProvider" name="smcmailmanager_email_listing_data_source">
+            <settings>
+                <requestFieldName>id</requestFieldName>
+                <primaryFieldName>email_id</primaryFieldName>
+            </settings>
+        </dataProvider>
+    </dataSource>
+    <listingToolbar name="listing_top">
+        <settings>
+            <sticky>true</sticky>
+        </settings>
+        <bookmark name="bookmarks"/>
+        <columnsControls name="columns_controls"/>
+        <exportButton name="export_button" class="SMCstylus\MailManager\Ui\Component\ExportButton"/>
+        <filterSearch name="fulltext"/>
+        <filters name="listing_filters"/>
+        <!-- Each action is shown only to admins allowed to run it (Ui\Component\MassAction). -->
+        <massaction name="listing_massaction" class="SMCstylus\MailManager\Ui\Component\MassAction">
+            <action name="resend">
+                <settings>
+                    <confirm>
+                        <message translate="true">Resend the selected emails? They are queued and leave within a minute.</message>
+                        <title translate="true">Resend</title>
+                    </confirm>
+                    <url path="smcmailmanager/email/massResend"/>
+                    <type>resend</type>
+                    <label translate="true">Resend</label>
+                </settings>
+            </action>
+            <action name="delete">
+                <settings>
+                    <confirm>
+                        <message translate="true">Delete the selected emails from the log?</message>
+                        <title translate="true">Delete</title>
+                    </confirm>
+                    <url path="smcmailmanager/email/massDelete"/>
+                    <type>delete</type>
+                    <label translate="true">Delete</label>
+                </settings>
+            </action>
+        </massaction>
+        <paging name="listing_paging"/>
+    </listingToolbar>
+    <columns name="smcmailmanager_email_columns">
+        <selectionsColumn name="ids">
+            <settings>
+                <indexField>email_id</indexField>
+            </settings>
+        </selectionsColumn>
+        <column name="email_id">
+            <settings>
+                <filter>textRange</filter>
+                <label translate="true">ID</label>
+                <sorting>desc</sorting>
+            </settings>
+        </column>
+        <column name="created_at" class="Magento\Ui\Component\Listing\Columns\Date" component="Magento_Ui/js/grid/columns/date">
+            <settings>
+                <filter>dateRange</filter>
+                <dataType>date</dataType>
+                <label translate="true">Date</label>
+            </settings>
+        </column>
+        <column name="category" component="Magento_Ui/js/grid/columns/select">
+            <settings>
+                <options class="SMCstylus\MailManager\Model\Source\Category"/>
+                <dataType>select</dataType>
+                <filter>select</filter>
+                <label translate="true">Category</label>
+            </settings>
+        </column>
+        <column name="template_label" class="SMCstylus\MailManager\Ui\Component\Listing\Column\TemplateLink">
+            <settings>
+                <filter>text</filter>
+                <bodyTmpl>ui/grid/cells/html</bodyTmpl>
+                <label translate="true">Email Type</label>
+            </settings>
+        </column>
+        <column name="recipients">
+            <settings>
+                <filter>text</filter>
+                <label translate="true">To</label>
+            </settings>
+        </column>
+        <column name="subject">
+            <settings>
+                <filter>text</filter>
+                <label translate="true">Subject</label>
+            </settings>
+        </column>
+        <column name="store_id" component="Magento_Ui/js/grid/columns/select">
+            <settings>
+                <options class="Magento\Store\Ui\Component\Listing\Column\Store\Options"/>
+                <dataType>select</dataType>
+                <filter>select</filter>
+                <label translate="true">Store View</label>
+            </settings>
+        </column>
+        <column name="status" component="Magento_Ui/js/grid/columns/select">
+            <settings>
+                <options class="SMCstylus\MailManager\Model\Source\Status"/>
+                <dataType>select</dataType>
+                <filter>select</filter>
+                <label translate="true">Status</label>
+            </settings>
+        </column>
+        <column name="last_error" class="SMCstylus\MailManager\Ui\Component\Listing\Column\ErrorText">
+            <settings>
+                <filter>text</filter>
+                <bodyTmpl>ui/grid/cells/html</bodyTmpl>
+                <label translate="true">Error</label>
+                <sortable>false</sortable>
+            </settings>
+        </column>
+        <column name="attempts">
+            <settings>
+                <label translate="true">Attempts</label>
+                <visible>false</visible>
+            </settings>
+        </column>
+        <column name="sent_at" class="Magento\Ui\Component\Listing\Columns\Date" component="Magento_Ui/js/grid/columns/date">
+            <settings>
+                <filter>dateRange</filter>
+                <dataType>date</dataType>
+                <label translate="true">Sent</label>
+                <visible>false</visible>
+            </settings>
+        </column>
+        <actionsColumn name="actions" class="SMCstylus\MailManager\Ui\Component\Listing\Column\Actions">
+            <settings>
+                <indexField>email_id</indexField>
+            </settings>
+        </actionsColumn>
+    </columns>
+</listing>

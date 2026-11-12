@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_MailManager – "Emails" tab on the order page.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-mail-manager
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceBlock name="sales_order_tabs">
+            <block class="SMCstylus\MailManager\Block\Adminhtml\Order\EmailsTab" name="smcmailmanager.order.emails"/>
+            <action method="addTab">
+                <argument name="name" xsi:type="string">smcmailmanager_emails</argument>
+                <argument name="block" xsi:type="string">smcmailmanager.order.emails</argument>
+            </action>
+        </referenceBlock>
+        <referenceContainer name="before.body.end">
+            <block class="Magento\Backend\Block\Template" name="smcmailmanager.post.init" template="SMCstylus_MailManager::post-init.phtml"
+                   aclResource="SMCstylus_MailManager::resend"/>
+        </referenceContainer>
+    </body>
+</page>

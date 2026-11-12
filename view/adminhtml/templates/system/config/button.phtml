@@ -1,0 +1,22 @@
+<?php
+/**
+ * SMCstylus_MailManager – a settings page button that calls the server and shows its answer.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-mail-manager
+ */
+/** @var \Magento\Config\Block\System\Config\Form\Field $block */
+/** @var \Magento\Framework\Escaper $escaper */
+$config = [
+    'url' => (string)$block->getData('button_url'),
+    'dirtyMessage' => (string)$block->getData('dirty_message'),
+];
+?>
+<div data-mage-init='<?= $escaper->escapeHtmlAttr(json_encode(['SMCstylus_MailManager/js/config-button' => $config])) ?>'>
+    <button type="button" class="action-default" id="<?= $escaper->escapeHtmlAttr((string)$block->getData('button_id')) ?>">
+        <span><?= $escaper->escapeHtml((string)$block->getData('button_label')) ?></span>
+    </button>
+    <div class="smc-mm-button-result" style="margin-top:8px"></div>
+</div>

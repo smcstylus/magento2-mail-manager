@@ -1,0 +1,56 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_MailManager – Admin Menu Configuration.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-mail-manager
+ *
+ *  • Mail Manager (non-clickable section)
+ *      ├ Sent Emails (log, preview, resend)
+ *      ├ Settings (Stores > Configuration > SMCstylus > Mail Manager)
+ *      ├ Help (the manual)
+ *      └ About
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="SMCstylus_MailManager::section"
+             title="Mail Manager"
+             module="SMCstylus_MailManager"
+             parent="SMCstylus_MainCore::root"
+             sortOrder="430"
+             resource="Magento_Backend::admin"/>
+        <add id="SMCstylus_MailManager::emails"
+             title="Sent Emails"
+             module="SMCstylus_MailManager"
+             parent="SMCstylus_MailManager::section"
+             action="smcmailmanager/email/index"
+             sortOrder="431"
+             resource="SMCstylus_MailManager::emails"/>
+        <add id="SMCstylus_MailManager::settings"
+             title="Settings"
+             module="SMCstylus_MailManager"
+             parent="SMCstylus_MailManager::section"
+             action="adminhtml/system_config/edit/section/smc_mailmanager"
+             sortOrder="432"
+             resource="SMCstylus_MailManager::config"/>
+        <add id="SMCstylus_MailManager::help"
+             title="Help"
+             module="SMCstylus_MailManager"
+             parent="SMCstylus_MailManager::section"
+             action="smcmailmanager/help/index"
+             sortOrder="433"
+             resource="SMCstylus_MailManager::help"/>
+        <add id="SMCstylus_MailManager::about"
+             title="About"
+             module="SMCstylus_MailManager"
+             parent="SMCstylus_MailManager::section"
+             action="smcmailmanager/about/index"
+             sortOrder="434"
+             resource="SMCstylus_MailManager::about"/>
+    </menu>
+</config>

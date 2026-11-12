@@ -1,0 +1,94 @@
+{
+    "name": "smcstylus/module-mail-manager",
+    "description": "SMCstylus Mail Manager (Magento 2) – sends every store email through your SMTP server (password or Microsoft 365 OAuth2), keeps a log of each email with its type, recipient, status and exact error, lets you preview and resend it, and sends in the background with retries so customers never wait for the mail server.",
+    "type": "magento2-module",
+    "version": "1.0.2",
+    "license": "MIT",
+    "require": {
+        "php": "~8.1.0||~8.2.0",
+        "magento/framework": "*",
+        "magento/module-admin-notification": "*",
+        "magento/module-backend": "*",
+        "magento/module-config": "*",
+        "magento/module-cron": "*",
+        "magento/module-customer": "*",
+        "magento/module-email": "*",
+        "magento/module-sales": "*",
+        "magento/module-store": "*",
+        "magento/module-ui": "*",
+        "laminas/laminas-mail": "^2.16",
+        "smcstylus/module-main-core": ">=1.27.0"
+    },
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "SMCstylus\\MailManager\\": ""
+        }
+    },
+    "authors": [
+        {
+            "name": "Mihai Calin Simion",
+            "email": "simion.mihai.calin@gmail.com",
+            "homepage": "https://smcstylus.com",
+            "role": "Lead Developer"
+        },
+        {
+            "name": "SMCstylus Dev Team",
+            "homepage": "https://www.smcstylus.com/",
+            "role": "Maintainer"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/smcstylus/magento2-mail-manager/issues",
+        "source": "https://github.com/smcstylus/magento2-mail-manager"
+    },
+    "homepage": "https://github.com/smcstylus/magento2-mail-manager",
+    "minimum-stability": "stable",
+    "prefer-stable": true,
+    "extra": {
+        "map": [
+            [
+                "*",
+                "SMCstylus/MailManager"
+            ]
+        ],
+        "smcstylus": {
+            "icon_class": "ri-mail-settings-line",
+            "menu_group": "developer",
+            "native_menu": {
+                "parent": "Magento_Backend::marketing",
+                "section": "Magento_Backend::marketing_communications",
+                "section_title": "Communications",
+                "pages": ["SMCstylus_MailManager::emails"]
+            },
+            "release_date": "2026-11-12",
+            "urls": {
+                "repository": "https://github.com/smcstylus/magento2-mail-manager",
+                "docs": "https://github.com/smcstylus/magento2-mail-manager#readme",
+                "changelog": "https://github.com/smcstylus/magento2-mail-manager/blob/main/CHANGELOG.md"
+            },
+            "magento": {
+                "min": "2.4.6",
+                "maxTested": "2.4.6-p15"
+            },
+            "php": {
+                "min": "8.1",
+                "maxTested": "8.2"
+            },
+            "requires": [
+                "SMCstylus_MainCore>=1.27.0"
+            ],
+            "keywords": [
+                "magento2",
+                "smtp",
+                "email",
+                "email-log",
+                "oauth2",
+                "microsoft-365",
+                "smcstylus"
+            ]
+        }
+    }
+}

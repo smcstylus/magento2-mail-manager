@@ -1,0 +1,29 @@
+<!--@subject {{trans "Mail Manager: an email could not be sent"}} @-->
+<!--@vars {
+"var recipients":"Recipients",
+"var subject":"Subject",
+"var error":"Error",
+"var attempts":"Attempts",
+"var logged_at":"Logged at",
+"var more":"More failures in the last 30 minutes"
+} @-->
+<!--
+/**
+ * SMCstylus_MailManager – failure alert email.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-mail-manager
+ */
+-->
+<p>{{trans "An email of the store could not be sent."}}</p>
+<table cellpadding="4" cellspacing="0" border="0">
+    <tr><th align="left">{{trans "To"}}</th><td>{{var recipients}}</td></tr>
+    <tr><th align="left">{{trans "Subject"}}</th><td>{{var subject}}</td></tr>
+    <tr><th align="left">{{trans "Error"}}</th><td>{{var error}}</td></tr>
+    <tr><th align="left">{{trans "Attempts"}}</th><td>{{var attempts}}</td></tr>
+    <tr><th align="left">{{trans "Logged at (UTC)"}}</th><td>{{var logged_at}}</td></tr>
+</table>
+{{depend more}}<p>{{trans "%count more emails failed in the last 30 minutes." count=$more}}</p>{{/depend}}
+<p>{{trans "See Sent Emails in the admin (SMCstylus Tools > Mail Manager) for the details and to resend it."}}</p>

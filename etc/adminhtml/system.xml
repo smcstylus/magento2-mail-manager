@@ -1,0 +1,158 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_MailManager – System Configuration.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-mail-manager
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <section id="smc_mailmanager" translate="label" sortOrder="430" showInDefault="1">
+            <label>Mail Manager</label>
+            <tab>smcstylus</tab>
+            <resource>SMCstylus_MailManager::config</resource>
+            <group id="general" translate="label" sortOrder="10" showInDefault="1">
+                <label>General</label>
+                <field id="enabled" translate="label comment" type="select" sortOrder="10" showInDefault="1" canRestore="1">
+                    <label>Enabled</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <backend_model>SMCstylus\MailManager\Model\Config\Backend\Enabled</backend_model>
+                    <comment>Yes: every store email goes through the SMTP server below and is logged in Sent Emails. No: Magento sends emails as if the module were not installed.</comment>
+                </field>
+                <field id="log_only" translate="label comment" type="select" sortOrder="20" showInDefault="1" canRestore="1">
+                    <label>Log Only, Do Not Send</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Emails are logged with the status Not sent and never reach the mail server. For test environments.</comment>
+                </field>
+                <field id="redirect_to" translate="label comment" type="text" sortOrder="30" showInDefault="1">
+                    <label>Send Every Email To</label>
+                    <validate>validate-email</validate>
+                    <comment>Optional, for test environments: every email goes only to this address and its subject starts with the original recipient. Leave empty on a live store.</comment>
+                </field>
+            </group>
+            <group id="smtp" translate="label" sortOrder="20" showInDefault="1">
+                <label>SMTP Server</label>
+                <field id="host" translate="label comment" type="text" sortOrder="10" showInDefault="1">
+                    <label>Host</label>
+                    <comment>For example smtp.office365.com or smtp.gmail.com.</comment>
+                </field>
+                <field id="port" translate="label comment" type="text" sortOrder="20" showInDefault="1" canRestore="1">
+                    <label>Port</label>
+                    <validate>validate-digits</validate>
+                    <comment>587 with TLS, 465 with SSL, 25 without encryption.</comment>
+                </field>
+                <field id="encryption" translate="label" type="select" sortOrder="30" showInDefault="1" canRestore="1">
+                    <label>Encryption</label>
+                    <source_model>SMCstylus\MailManager\Model\Source\Encryption</source_model>
+                </field>
+                <field id="auth" translate="label comment" type="select" sortOrder="40" showInDefault="1" canRestore="1">
+                    <label>Authentication</label>
+                    <source_model>SMCstylus\MailManager\Model\Source\Auth</source_model>
+                    <comment>Microsoft 365 OAuth2 signs in with an app registered in Microsoft Entra ID instead of the mailbox password. The Help page lists the steps.</comment>
+                </field>
+                <field id="username" translate="label comment" type="text" sortOrder="50" showInDefault="1">
+                    <label>Username</label>
+                    <frontend_model>SMCstylus\MainCore\Block\Adminhtml\System\Config\NoAutofill</frontend_model>
+                    <comment>Usually the full email address of the mailbox that sends.</comment>
+                    <depends><field id="auth" separator=",">login,plain,crammd5,xoauth2_microsoft</field></depends>
+                </field>
+                <field id="password" translate="label comment" type="obscure" sortOrder="60" showInDefault="1">
+                    <label>Password</label>
+                    <frontend_model>SMCstylus\MainCore\Block\Adminhtml\System\Config\NoAutofill</frontend_model>
+                    <backend_model>Magento\Config\Model\Config\Backend\Encrypted</backend_model>
+                    <comment>Stored encrypted. Leave the stars to keep the saved password.</comment>
+                    <depends><field id="auth" separator=",">login,plain,crammd5</field></depends>
+                </field>
+                <field id="oauth_tenant" translate="label comment" type="text" sortOrder="70" showInDefault="1">
+                    <label>Directory (Tenant) ID</label>
+                    <frontend_model>SMCstylus\MainCore\Block\Adminhtml\System\Config\NoAutofill</frontend_model>
+                    <comment>From the app's Overview page in Microsoft Entra ID.</comment>
+                    <depends><field id="auth">xoauth2_microsoft</field></depends>
+                </field>
+                <field id="oauth_client_id" translate="label comment" type="text" sortOrder="80" showInDefault="1">
+                    <label>Application (Client) ID</label>
+                    <frontend_model>SMCstylus\MainCore\Block\Adminhtml\System\Config\NoAutofill</frontend_model>
+                    <comment>From the app's Overview page in Microsoft Entra ID.</comment>
+                    <depends><field id="auth">xoauth2_microsoft</field></depends>
+                </field>
+                <field id="oauth_client_secret" translate="label comment" type="obscure" sortOrder="90" showInDefault="1">
+                    <label>Client Secret</label>
+                    <frontend_model>SMCstylus\MainCore\Block\Adminhtml\System\Config\NoAutofill</frontend_model>
+                    <backend_model>Magento\Config\Model\Config\Backend\Encrypted</backend_model>
+                    <comment>The secret's Value (not its ID), from Certificates &amp; secrets. Stored encrypted.</comment>
+                    <depends><field id="auth">xoauth2_microsoft</field></depends>
+                </field>
+                <field id="return_path" translate="label comment" type="text" sortOrder="100" showInDefault="1">
+                    <label>Return-Path Email</label>
+                    <validate>validate-email</validate>
+                    <comment>Optional: the address that receives bounces. Empty: the sender of each email.</comment>
+                </field>
+            </group>
+            <group id="queue" translate="label comment" sortOrder="30" showInDefault="1">
+                <label>Background Sending</label>
+                <comment>Queued emails are sent by cron within a minute, so the customer does not wait for the mail server. A failed email is tried again after 1, 5 and 15 minutes.</comment>
+                <field id="enabled" translate="label" type="select" sortOrder="10" showInDefault="1" canRestore="1">
+                    <label>Send in the Background</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="categories" translate="label comment" type="multiselect" sortOrder="20" showInDefault="1" canRestore="1">
+                    <label>Email Types Sent in the Background</label>
+                    <source_model>SMCstylus\MailManager\Model\Source\QueueCategory</source_model>
+                    <comment>Password and security emails always leave at once: the person is waiting for the link.</comment>
+                    <depends><field id="enabled">1</field></depends>
+                </field>
+            </group>
+            <group id="filter" translate="label" sortOrder="40" showInDefault="1">
+                <label>Blocked Recipients</label>
+                <field id="blacklist" translate="label comment" type="textarea" sortOrder="10" showInDefault="1">
+                    <label>Never Send To</label>
+                    <comment>One per line: a full address, @domain.com for a whole domain, or a pattern with * (for example *@test.*). Such emails are logged as Blocked.</comment>
+                </field>
+            </group>
+            <group id="log" translate="label" sortOrder="50" showInDefault="1">
+                <label>Log</label>
+                <field id="content_days" translate="label comment" type="text" sortOrder="10" showInDefault="1" canRestore="1">
+                    <label>Keep Email Content (days)</label>
+                    <validate>required-entry validate-digits validate-greater-than-zero</validate>
+                    <comment>After this, the text of the email is removed; who, when and the status stay.</comment>
+                </field>
+                <field id="row_days" translate="label comment" type="text" sortOrder="20" showInDefault="1" canRestore="1">
+                    <label>Keep Log Rows (days)</label>
+                    <validate>required-entry validate-digits validate-greater-than-zero</validate>
+                    <comment>After this, the row is deleted.</comment>
+                </field>
+            </group>
+            <group id="alert" translate="label" sortOrder="60" showInDefault="1">
+                <label>Alerts</label>
+                <field id="email" translate="label comment" type="text" sortOrder="10" showInDefault="1">
+                    <label>Alert Email</label>
+                    <validate>validate-email</validate>
+                    <comment>Optional. When an email cannot be sent, an admin notification is always added; this address also gets an email (at most one every 30 minutes).</comment>
+                </field>
+            </group>
+            <group id="test" translate="label" sortOrder="70" showInDefault="1">
+                <label>Test</label>
+                <field id="recipient" translate="label comment" type="text" sortOrder="10" showInDefault="1">
+                    <label>Test Email Recipient</label>
+                    <validate>validate-email</validate>
+                    <comment>Where Send Test Email sends. Save the settings before testing.</comment>
+                </field>
+                <field id="connection_button" translate="label comment" type="button" sortOrder="20" showInDefault="1">
+                    <label>SMTP Connection</label>
+                    <frontend_model>SMCstylus\MailManager\Block\Adminhtml\System\Config\TestConnectionButton</frontend_model>
+                    <comment>Connects and signs in with the saved settings, without sending anything.</comment>
+                </field>
+                <field id="email_button" translate="label comment" type="button" sortOrder="30" showInDefault="1">
+                    <label>Test Email</label>
+                    <frontend_model>SMCstylus\MailManager\Block\Adminhtml\System\Config\TestEmailButton</frontend_model>
+                    <comment>Sends one email to the Test Email Recipient at once (never queued). It appears in Sent Emails.</comment>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

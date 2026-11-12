@@ -1,0 +1,91 @@
+<?php
+/**
+ * SMCstylus_MailManager – email details page.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-mail-manager
+ */
+/** @var \SMCstylus\MailManager\Block\Adminhtml\Email\View $block */
+/** @var \Magento\Framework\Escaper $escaper */
+$email = $block->getEmail();
+if (!$email) {
+    return;
+}
+$template = $block->getEmailTemplateLink();
+$rows = [
+    (string)__('Date') => (string)$email->getData('created_at') . ' UTC',
+    (string)__('Status') => $block->getStatusLabel(),
+    (string)__('Category') => $block->getCategoryLabel(),
+    (string)__('From') => (string)$email->getData('sender'),
+    (string)__('To') => (string)$email->getData('recipients'),
+    (string)__('Cc') => (string)$email->getData('cc'),
+    (string)__('Bcc') => (string)$email->getData('bcc'),
+    (string)__('Sent To Instead') => (string)$email->getData('redirected_to'),
+    (string)__('Subject') => (string)$email->getData('subject'),
+    (string)__('Store View') => $block->getStoreName(),
+    (string)__('Sent') => $email->getData('sent_at') ? (string)$email->getData('sent_at') . ' UTC' : '',
+    (string)__('Attempts') => (string)(int)$email->getData('attempts'),
+    (string)__('Error') => (string)$email->getData('last_error'),
+];
+?>
+<div class="smc-mm-view">
+    <p>
+        <a href="<?= $escaper->escapeUrl($block->getBackUrl()) ?>">&larr; <?= $escaper->escapeHtml(__('Sent Emails')) ?></a>
+        <?php foreach ($block->getButtons() as $button): ?>
+            <form method="post" action="<?= $escaper->escapeUrl($button['url']) ?>" style="display:inline"
+                <?php if ($button['confirm'] !== null): ?>
+                  data-mage-init='<?= $escaper->escapeHtmlAttr(json_encode(['SMCstylus_MailManager/js/confirm-submit' => ['message' => $button['confirm']]])) ?>'
+                <?php endif; ?>>
+                <input type="hidden" name="form_key" value="<?= $escaper->escapeHtmlAttr($block->getFormKey()) ?>">
+                <button type="submit" class="action-secondary"><?= $escaper->escapeHtml($button['label']) ?></button>
+            </form>
+        <?php endforeach; ?>
+    </p>
+    <table class="admin__table-secondary">
+        <tbody>
+        <?php foreach ($rows as $label => $value): ?>
+            <?php if ($value === '') { continue; } ?>
+            <tr><th><?= $escaper->escapeHtml($label) ?></th><td><?= $escaper->escapeHtml($value) ?></td></tr>
+        <?php endforeach; ?>
+        <tr>
+            <th><?= $escaper->escapeHtml(__('Email Type')) ?></th>
+            <td>
+                <?php if ($template && $template['url'] !== ''): ?>
+                    <a href="<?= $escaper->escapeUrl($template['url']) ?>" target="_blank" rel="noopener"><?= $escaper->escapeHtml($template['label']) ?></a>
+                <?php elseif ($template): ?>
+                    <?= $escaper->escapeHtml($template['label']) ?>
+                <?php else: ?>
+                    <?= $escaper->escapeHtml((string)$email->getData('template_id') ?: __('Unknown (sent without a template)')) ?>
+                <?php endif; ?>
+                <?php if ($template && $template['file']): ?>
+                    <br><small><?= $escaper->escapeHtml(__('Default template file: %1', $template['file'])) ?></small>
+                <?php endif; ?>
+            </td>
+        </tr>
+        <?php if ($block->getResentFromUrl()): ?>
+            <tr><th><?= $escaper->escapeHtml(__('Resent From')) ?></th>
+                <td><a href="<?= $escaper->escapeUrl($block->getResentFromUrl()) ?>">#<?= (int)$email->getData('resent_from') ?></a></td></tr>
+        <?php endif; ?>
+        <?php if ($block->getAttachments()): ?>
+            <tr><th><?= $escaper->escapeHtml(__('Attachments')) ?></th><td>
+                <?php foreach ($block->getAttachments() as $file): ?>
+                    <?= $escaper->escapeHtml(sprintf('%s (%s, %s KB)', $file['name'] ?? '', $file['type'] ?? '', number_format(((int)($file['size'] ?? 0)) / 1024, 1))) ?><br>
+                <?php endforeach; ?>
+            </td></tr>
+        <?php endif; ?>
+        </tbody>
+    </table>
+    <?php if ((int)$email->getData('is_masked')): ?>
+        <div class="message message-notice"><div><?= $escaper->escapeHtml(__('One-time links in this email (password, confirmation) are hidden in the log, so it cannot be resent from here.')) ?></div></div>
+    <?php endif; ?>
+    <?php if (!$block->canViewContent()): ?>
+        <div class="message message-notice"><div><?= $escaper->escapeHtml(__('You do not have permission to see the content of emails.')) ?></div></div>
+    <?php elseif (!$block->hasContent()): ?>
+        <div class="message message-notice"><div><?= $escaper->escapeHtml(__('The content was removed after %1 days; who, when and the status are kept.', $block->getContentDays())) ?></div></div>
+    <?php else: ?>
+        <iframe class="smc-mm-preview" sandbox="" referrerpolicy="no-referrer" title="<?= $escaper->escapeHtmlAttr(__('Email content')) ?>"
+                src="<?= $escaper->escapeUrl($block->getBodyUrl()) ?>" style="width:100%;min-height:700px;border:1px solid #ccc;background:#fff"></iframe>
+    <?php endif; ?>
+</div>

@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_MailManager – Events.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-mail-manager
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd">
+    <event name="smc_mailmanager_email_failed">
+        <observer name="smcstylus_mailmanager_alert" instance="SMCstylus\MailManager\Observer\EmailFailed"/>
+    </event>
+</config>

@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_MailManager – "Emails" tab on the customer page.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-mail-manager
+ */
+-->
+<form xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Ui:etc/ui_configuration.xsd">
+    <htmlContent name="smcmailmanager_emails_content">
+        <block acl="SMCstylus_MailManager::customer_tab" class="SMCstylus\MailManager\Block\Adminhtml\Customer\EmailsTab" name="smcmailmanager_emails"/>
+    </htmlContent>
+</form>
