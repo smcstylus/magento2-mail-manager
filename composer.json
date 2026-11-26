@@ -2,7 +2,7 @@
     "name": "smcstylus/module-mail-manager",
     "description": "SMCstylus Mail Manager (Magento 2) – sends every store email through your SMTP server (password or Microsoft 365 OAuth2), keeps a log of each email with its type, recipient, status and exact error, lets you preview and resend it, and sends in the background with retries so customers never wait for the mail server.",
     "type": "magento2-module",
-    "version": "1.0.2",
+    "version": "1.0.3",
     "license": "MIT",
     "require": {
         "php": "~8.1.0||~8.2.0",
@@ -56,14 +56,14 @@
         ],
         "smcstylus": {
             "icon_class": "ri-mail-settings-line",
-            "menu_group": "developer",
+            "menu_group": "marketing",
             "native_menu": {
                 "parent": "Magento_Backend::marketing",
                 "section": "Magento_Backend::marketing_communications",
                 "section_title": "Communications",
-                "pages": ["SMCstylus_MailManager::emails"]
+                "pages": ["SMCstylus_MailManager::emails", "SMCstylus_MailManager::settings", "SMCstylus_MailManager::help", "SMCstylus_MailManager::about"]
             },
-            "release_date": "2026-11-12",
+            "release_date": "2026-11-26",
             "urls": {
                 "repository": "https://github.com/smcstylus/magento2-mail-manager",
                 "docs": "https://github.com/smcstylus/magento2-mail-manager#readme",
