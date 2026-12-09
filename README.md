@@ -159,6 +159,7 @@ resources. Emails still Queued in the table are not sent by Magento.
 - Repository: <https://github.com/smcstylus/magento2-mail-manager>
 - Changelog: [CHANGELOG.md](CHANGELOG.md)
 - Issues: <https://github.com/smcstylus/magento2-mail-manager/issues>
+- Packagist: <https://packagist.org/packages/smcstylus/module-mail-manager>
 
 ## License
 
