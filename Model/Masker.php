@@ -5,8 +5,8 @@
  * Values of the query parameters token, key, code, hash, confirmation, tfat (2FA) and the same names as
  * path segments (/token/<x>/) become ***, only inside http(s) links. Shipment tracking links are kept.
  *
- * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
- * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @author    Mihai-Călin SIMION <smcstylus@gmail.com> | https://www.smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai-Călin SIMION
  * @license   MIT, see the LICENSE file
  * @link      https://github.com/smcstylus/magento2-mail-manager
  */

@@ -3,8 +3,8 @@
  * key) through a form built at the end of the page, so they also work inside another form and in tab content
  * inserted after the page loaded (one delegated handler, initialised once per page).
  *
- * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
- * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @author    Mihai-Călin SIMION <smcstylus@gmail.com> | https://www.smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai-Călin SIMION
  * @license   MIT, see the LICENSE file
  * @link      https://github.com/smcstylus/magento2-mail-manager
  */

@@ -6,8 +6,8 @@
  * (tenant, client ID, client secret) and keeps it in the Magento cache until two minutes before it expires.
  * HTTP goes through SMCstylus_MainCore's Http helper.
  *
- * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
- * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @author    Mihai-Călin SIMION <smcstylus@gmail.com> | https://www.smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai-Călin SIMION
  * @license   MIT, see the LICENSE file
  * @link      https://github.com/smcstylus/magento2-mail-manager
  */
